@@ -5,10 +5,10 @@ Video Content, Playback Entitlements & Subscription Platform (Media & Entertainm
 **Repository:** https://github.com/Arpita-pixel904/streamSphere-platform
 
 ## Architecture Overview
-- **API Gateway / Backend:** Node.js + Express.js (ES Modules, modular routes, validators, orchestrator, repositories, auth, entitlements, playback sessions, rate limiting & webhooks)
+- **API Gateway / Backend:** Node.js + Express.js (ES Modules, modular routes, validators, orchestrator, repositories, auth, entitlements, playback sessions, rate limiting, webhooks & observability)
 - **Domain / Analytics Service:** Python FastAPI (`analytics/app/main.py`)
 - **Frontend:** Next.js / React + TypeScript (`StreamSphereConsole`, rewrites in `next.config.ts`)
-- **Data Layer:** PostgreSQL (`schema.sql`, `seed.sql`, `pg` connection pool)
+- **Data Layer:** PostgreSQL (`schema.sql`, `seed.sql`, `pg` connection pool + TTL cache)
 - **Deployment Target:** Render (backend & analytics services via `render.yaml`) + Vercel (frontend)
 
 ## Assessment Progress
@@ -21,7 +21,8 @@ Video Content, Playback Entitlements & Subscription Platform (Media & Entertainm
 - [x] **Assessment 07:** Next.js Frontend Foundation, Rewrite Proxy & Catalog View
 - [x] **Assessment 08:** Creator Studio, Subscription Console, Entitlement Checker & AI Curation UI
 - [x] **Assessment 09:** Signed Webhooks, Idempotency Replay, Rate Limiting & Security Headers
-- [ ] Assessment 10–14: Observability, Caching, Docker, CI/CD & Blueprint Config
+- [x] **Assessment 10:** Request Correlation IDs, TTL Caching, Metrics Endpoint & Error Handler
+- [ ] Assessment 11–14: Dockerfiles, Compose, CI/CD & Render Blueprint
 - [ ] Assessment 15: End-to-End Verification, Deployment & Demo Readiness
 
 ## Quick Start (Windows `cmd`)
