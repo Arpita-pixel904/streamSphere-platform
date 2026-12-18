@@ -10,6 +10,7 @@ Video Content, Playback Entitlements & Subscription Platform (Media & Entertainm
 - **Frontend:** Next.js / React + TypeScript (`StreamSphereConsole`, rewrites in `next.config.ts`)
 - **Data Layer:** PostgreSQL (`schema.sql`, `seed.sql`, `pg` connection pool + TTL cache)
 - **Containers:** Dockerfiles for `backend`, `analytics`, and `frontend` + `docker-compose.yml`
+- **CI/CD & Blueprint:** `.github/workflows/ci.yml` + `render.yaml`
 - **Deployment Target:** Render (backend & analytics services via `render.yaml`) + Vercel (frontend)
 
 ## Assessment Progress
@@ -24,7 +25,8 @@ Video Content, Playback Entitlements & Subscription Platform (Media & Entertainm
 - [x] **Assessment 09:** Signed Webhooks, Idempotency Replay, Rate Limiting & Security Headers
 - [x] **Assessment 10:** Request Correlation IDs, TTL Caching, Metrics Endpoint & Error Handler
 - [x] **Assessment 11:** Dockerfiles & Multi-Service Compose Stack
-- [ ] Assessment 12–14: GitHub Actions CI/CD, Render Blueprint & Operations Runbook
+- [x] **Assessment 12:** GitHub Actions CI/CD Pipeline & Render Blueprint
+- [ ] Assessment 13–14: Operations Runbook, Load/Chaos Checks & Release Packaging
 - [ ] Assessment 15: End-to-End Verification, Deployment & Demo Readiness
 
 ## Quick Start (Windows `cmd`)
