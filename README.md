@@ -13,7 +13,7 @@ Video Content, Playback Entitlements & Subscription Platform (Media & Entertainm
 
 ## Assessment Progress
 - [x] **Assessment 01:** Project Foundation, Repository Structure & Baseline Documentation
-- [ ] Assessment 02: Backend APIs & Contracts
+- [x] **Assessment 02:** Backend APIs, Validation Schemas, AI Orchestrator & Contract Tests
 - [ ] Assessment 03–14: Core Streaming, Entitlements, Subscriptions, Media & Infrastructure Modules
 - [ ] Assessment 15: End-to-End Verification, Deployment & Demo Readiness
 

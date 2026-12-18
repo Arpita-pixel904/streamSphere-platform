@@ -1,0 +1,17 @@
+{
+  "name": "streamsphere-backend",
+  "version": "0.2.0",
+  "description": "StreamSphere Platform backend APIs and contracts",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test src/__tests__/backend.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
