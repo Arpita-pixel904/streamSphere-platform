@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { attachAuthContext } from './middleware/auth.js';
+import { createRateLimiter } from './middleware/rateLimit.js';
 import { canStreamContent } from './services/entitlementService.js';
 import { store } from './store/memoryStore.js';
 import sellersRouter from './routes/sellers.js';
@@ -8,15 +9,23 @@ import catalogRouter from './routes/catalog.js';
 import ordersRouter from './routes/orders.js';
 import aiRouter from './routes/ai.js';
 import playbackRouter from './routes/playback.js';
+import webhooksRouter from './routes/webhooks.js';
 
 const app = express();
 
 app.use(cors());
-app.use(express.json());
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+app.use(express.json({ limit: '1mb' }));
 app.use(attachAuthContext);
+app.use(createRateLimiter({ windowMs: 60_000, maxRequests: 180 }));
 
 app.get('/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'streamsphere-backend', assessment: 5 });
+  res.json({ status: 'ok', service: 'streamsphere-backend', assessment: 9 });
 });
 
 app.post('/api/v1/entitlements/check', (req, res) => {
@@ -55,6 +64,7 @@ app.use('/api/v1/creators', sellersRouter);
 app.use('/api/v1/catalog', catalogRouter);
 app.use('/api/v1/subscriptions', ordersRouter);
 app.use('/api/v1/playback', playbackRouter);
+app.use('/api/v1/webhooks', webhooksRouter);
 app.use('/api/v1/ai', aiRouter);
 
 app.use((_req, res) => {
