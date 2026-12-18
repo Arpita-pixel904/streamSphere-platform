@@ -6,7 +6,7 @@ Video Content, Playback Entitlements & Subscription Platform (Media & Entertainm
 
 ## Architecture Overview
 - **API Gateway / Backend:** Node.js + Express.js (ES Modules, modular routes, validators, orchestrator, repositories, auth, entitlements & playback sessions)
-- **Domain / Analytics Service:** Python FastAPI
+- **Domain / Analytics Service:** Python FastAPI (`analytics/app/main.py`)
 - **Frontend:** Next.js / React + TypeScript
 - **Data Layer:** PostgreSQL (`schema.sql`, `seed.sql`, `pg` connection pool)
 - **Deployment Target:** Render (backend & analytics services via `render.yaml`) + Vercel (frontend)
@@ -17,7 +17,8 @@ Video Content, Playback Entitlements & Subscription Platform (Media & Entertainm
 - [x] **Assessment 03:** PostgreSQL Schema, Seed Data, Connection Pool & Repository Layer
 - [x] **Assessment 04:** Auth Context, Role Guards & Playback Entitlement Enforcement
 - [x] **Assessment 05:** Playback Session Orchestration, Signed Manifest Tokens & Heartbeat Telemetry
-- [ ] Assessment 06–14: Analytics Service, Frontend Portal, Workflows & Infrastructure Modules
+- [x] **Assessment 06:** Python FastAPI Streaming Analytics Service & Telemetry Tests
+- [ ] Assessment 07–14: Frontend Portal, Creator Studio, Workflows & Infrastructure Modules
 - [ ] Assessment 15: End-to-End Verification, Deployment & Demo Readiness
 
 ## Quick Start (Windows `cmd`)
