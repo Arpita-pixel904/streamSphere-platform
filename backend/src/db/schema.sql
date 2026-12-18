@@ -1,0 +1,39 @@
+CREATE TABLE IF NOT EXISTS creators (
+  id VARCHAR(64) PRIMARY KEY,
+  name VARCHAR(160) NOT NULL,
+  region VARCHAR(16) NOT NULL,
+  verified BOOLEAN NOT NULL DEFAULT FALSE,
+  revenue_share_pct NUMERIC(5,2) NOT NULL DEFAULT 70.00 CHECK (revenue_share_pct >= 0 AND revenue_share_pct <= 100),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS catalog_items (
+  id VARCHAR(64) PRIMARY KEY,
+  creator_id VARCHAR(64) NOT NULL REFERENCES creators(id) ON DELETE CASCADE,
+  title VARCHAR(200) NOT NULL,
+  genre VARCHAR(80) NOT NULL DEFAULT 'General',
+  duration_sec INTEGER NOT NULL CHECK (duration_sec > 0),
+  tier VARCHAR(16) NOT NULL CHECK (tier IN ('FREE', 'STANDARD', 'PRO')),
+  price_inr NUMERIC(10,2) NOT NULL DEFAULT 0.00,
+  status VARCHAR(16) NOT NULL DEFAULT 'PUBLISHED' CHECK (status IN ('DRAFT', 'PUBLISHED', 'ARCHIVED')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS subscriptions (
+  id VARCHAR(64) PRIMARY KEY,
+  user_id VARCHAR(64) NOT NULL,
+  content_id VARCHAR(64) NOT NULL REFERENCES catalog_items(id) ON DELETE CASCADE,
+  plan_tier VARCHAR(16) NOT NULL CHECK (plan_tier IN ('FREE', 'STANDARD', 'PRO')),
+  entitlement_status VARCHAR(24) NOT NULL DEFAULT 'ACTIVE',
+  amount_inr NUMERIC(10,2) NOT NULL DEFAULT 0.00,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS playback_events (
+  id VARCHAR(64) PRIMARY KEY,
+  user_id VARCHAR(64) NOT NULL,
+  content_id VARCHAR(64) NOT NULL REFERENCES catalog_items(id) ON DELETE CASCADE,
+  bitrate VARCHAR(32) NOT NULL DEFAULT '1080p-ABR',
+  watched_sec INTEGER NOT NULL DEFAULT 0 CHECK (watched_sec >= 0),
+  recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
