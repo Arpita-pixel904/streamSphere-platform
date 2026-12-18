@@ -7,7 +7,7 @@ Video Content, Playback Entitlements & Subscription Platform (Media & Entertainm
 ## Architecture Overview
 - **API Gateway / Backend:** Node.js + Express.js (ES Modules, modular routes, validators, orchestrator, repositories, auth, entitlements & playback sessions)
 - **Domain / Analytics Service:** Python FastAPI (`analytics/app/main.py`)
-- **Frontend:** Next.js / React + TypeScript (`frontend/src/app/page.tsx`, rewrites in `next.config.ts`)
+- **Frontend:** Next.js / React + TypeScript (`StreamSphereConsole`, rewrites in `next.config.ts`)
 - **Data Layer:** PostgreSQL (`schema.sql`, `seed.sql`, `pg` connection pool)
 - **Deployment Target:** Render (backend & analytics services via `render.yaml`) + Vercel (frontend)
 
@@ -19,7 +19,8 @@ Video Content, Playback Entitlements & Subscription Platform (Media & Entertainm
 - [x] **Assessment 05:** Playback Session Orchestration, Signed Manifest Tokens & Heartbeat Telemetry
 - [x] **Assessment 06:** Python FastAPI Streaming Analytics Service & Telemetry Tests
 - [x] **Assessment 07:** Next.js Frontend Foundation, Rewrite Proxy & Catalog View
-- [ ] Assessment 08–14: Creator Studio, Subscriptions, Player UI, AI Assistant & Infrastructure Modules
+- [x] **Assessment 08:** Creator Studio, Subscription Console, Entitlement Checker & AI Curation UI
+- [ ] Assessment 09–14: Player Telemetry, Webhooks, Security Hardening, Docker & CI/CD
 - [ ] Assessment 15: End-to-End Verification, Deployment & Demo Readiness
 
 ## Quick Start (Windows `cmd`)
