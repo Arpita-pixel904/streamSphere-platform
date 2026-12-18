@@ -7,6 +7,7 @@ import sellersRouter from './routes/sellers.js';
 import catalogRouter from './routes/catalog.js';
 import ordersRouter from './routes/orders.js';
 import aiRouter from './routes/ai.js';
+import playbackRouter from './routes/playback.js';
 
 const app = express();
 
@@ -15,7 +16,7 @@ app.use(express.json());
 app.use(attachAuthContext);
 
 app.get('/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'streamsphere-backend', assessment: 4 });
+  res.json({ status: 'ok', service: 'streamsphere-backend', assessment: 5 });
 });
 
 app.post('/api/v1/entitlements/check', (req, res) => {
@@ -53,6 +54,7 @@ app.post('/api/v1/entitlements/check', (req, res) => {
 app.use('/api/v1/creators', sellersRouter);
 app.use('/api/v1/catalog', catalogRouter);
 app.use('/api/v1/subscriptions', ordersRouter);
+app.use('/api/v1/playback', playbackRouter);
 app.use('/api/v1/ai', aiRouter);
 
 app.use((_req, res) => {
