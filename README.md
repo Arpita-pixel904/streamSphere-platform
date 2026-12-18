@@ -5,7 +5,7 @@ Video Content, Playback Entitlements & Subscription Platform (Media & Entertainm
 **Repository:** https://github.com/Arpita-pixel904/streamSphere-platform
 
 ## Architecture Overview
-- **API Gateway / Backend:** Node.js + Express.js (ES Modules, modular routes, validators, orchestrator, repositories)
+- **API Gateway / Backend:** Node.js + Express.js (ES Modules, modular routes, validators, orchestrator, repositories, auth & entitlements)
 - **Domain / Analytics Service:** Python FastAPI
 - **Frontend:** Next.js / React + TypeScript
 - **Data Layer:** PostgreSQL (`schema.sql`, `seed.sql`, `pg` connection pool)
@@ -15,7 +15,8 @@ Video Content, Playback Entitlements & Subscription Platform (Media & Entertainm
 - [x] **Assessment 01:** Project Foundation, Repository Structure & Baseline Documentation
 - [x] **Assessment 02:** Backend APIs, Validation Schemas, AI Orchestrator & Contract Tests
 - [x] **Assessment 03:** PostgreSQL Schema, Seed Data, Connection Pool & Repository Layer
-- [ ] Assessment 04–14: Frontend, Analytics, Streaming Entitlements, Media & Infrastructure Modules
+- [x] **Assessment 04:** Auth Context, Role Guards & Playback Entitlement Enforcement
+- [ ] Assessment 05–14: Streaming Workflows, Analytics, Frontend UI & Infrastructure Modules
 - [ ] Assessment 15: End-to-End Verification, Deployment & Demo Readiness
 
 ## Quick Start (Windows `cmd`)

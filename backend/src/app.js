@@ -1,5 +1,8 @@
 import express from 'express';
 import cors from 'cors';
+import { attachAuthContext } from './middleware/auth.js';
+import { canStreamContent } from './services/entitlementService.js';
+import { store } from './store/memoryStore.js';
 import sellersRouter from './routes/sellers.js';
 import catalogRouter from './routes/catalog.js';
 import ordersRouter from './routes/orders.js';
@@ -9,9 +12,42 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(attachAuthContext);
 
 app.get('/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'streamsphere-backend', assessment: 2 });
+  res.json({ status: 'ok', service: 'streamsphere-backend', assessment: 4 });
+});
+
+app.post('/api/v1/entitlements/check', (req, res) => {
+  const { contentId, planTier } = req.body || {};
+  const content = store.catalog.find((item) => item.id === contentId);
+
+  if (!content) {
+    return res.status(404).json({ error: 'Content not found' });
+  }
+
+  const userId = req.auth?.userId || 'usr-guest';
+  const effectiveTier = planTier || req.auth?.planTier || 'FREE';
+  const hasActiveSubscription = store.subscriptions.some(
+    (sub) =>
+      sub.userId === userId &&
+      sub.contentId === content.id &&
+      sub.entitlementStatus === 'ACTIVE'
+  );
+
+  const decision = canStreamContent({
+    planTier: effectiveTier,
+    contentTier: content.tier,
+    hasActiveSubscription
+  });
+
+  return res.json({
+    userId,
+    contentId: content.id,
+    contentTier: content.tier,
+    planTier: effectiveTier,
+    ...decision
+  });
 });
 
 app.use('/api/v1/creators', sellersRouter);
